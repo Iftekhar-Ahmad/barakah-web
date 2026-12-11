@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nakshi Threads | নকশি থ্রেডস – Modest Fashion, Cash on Delivery</title>
+<meta name="description" content="Three-piece, kurti, abaya, hijab and panjabi. Cash on delivery all over Bangladesh. Order on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --plum:#6b2d5c; --plum-2:#8e3f7a; --gold:#d9a441; --bg:#fdf8f6; --ink:#2a1f27; --muted:#76666f; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Hind Siliguri',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  a { color:inherit; text-decoration:none; }
+  button, select, input, textarea { font:inherit; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 18px; }
+
+  .topbar { background:var(--plum); color:#fff; text-align:center; font-size:.88rem; padding:6px; }
+  header { position:sticky; top:0; z-index:10; background:#fff; box-shadow:0 1px 6px rgba(0,0,0,.07); }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; height:62px; gap:10px; }
+  .logo { font-weight:700; font-size:1.3rem; color:var(--plum); }
+  .logo span { color:var(--gold); }
+  .hd-right { display:flex; gap:10px; align-items:center; }
+  .lang { background:none; border:1px solid var(--plum); color:var(--plum); border-radius:20px; padding:3px 12px; font-weight:700; cursor:pointer; }
+  .cart-btn { background:var(--plum); color:#fff; border:0; border-radius:22px; padding:6px 14px; font-weight:700; cursor:pointer; }
+  .cart-btn b { background:var(--gold); color:var(--plum); border-radius:10px; padding:0 7px; margin-left:4px; }
+
+  .hero { background:linear-gradient(135deg,var(--plum),var(--plum-2)); color:#fff; padding:52px 0; text-align:center; }
+  .hero h1 { font-size:clamp(1.8rem,5vw,2.8rem); line-height:1.25; }
+  .hero p { opacity:.92; margin-top:8px; font-size:1.08rem; }
+  .perks { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:20px; }
+  .perks span { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3); border-radius:20px; padding:4px 14px; font-size:.9rem; }
+
+  .filters { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:30px 0 20px; }
+  .filters button { border:1px solid #e3d3dc; background:#fff; border-radius:20px; padding:5px 16px; cursor:pointer; }
+  .filters button.on { background:var(--plum); color:#fff; border-color:var(--plum); }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:18px; padding-bottom:50px; }
+  .p { background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,.06); display:flex; flex-direction:column; }
+  .ph { aspect-ratio:4/5; display:grid; place-items:center; font-size:4rem; position:relative; }
+  .ph em { position:absolute; left:10px; top:10px; background:var(--gold); color:var(--plum); font-style:normal; font-weight:700; font-size:.78rem; border-radius:10px; padding:1px 9px; }
+  .pb { padding:14px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .pb h3 { font-size:1.05rem; }
+  .pr { color:var(--plum); font-weight:700; font-size:1.1rem; }
+  .pr s { color:var(--muted); font-weight:400; font-size:.9rem; margin-left:6px; }
+  .pb select { border:1px solid #e3d3dc; border-radius:8px; padding:5px 8px; background:#fff; }
+  .add { margin-top:auto; background:var(--plum); color:#fff; border:0; border-radius:22px; padding:8px; font-weight:700; cursor:pointer; }
+  .add:hover { background:var(--plum-2); }
+
+  .info { background:#fff; padding:46px 0; }
+  .info .cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .info h3 { color:var(--plum); margin-bottom:4px; }
+  .info p { color:var(--muted); }
+
+  /* cart drawer */
+  .shade { position:fixed; inset:0; background:rgba(0,0,0,.4); display:none; z-index:30; }
+  .drawer { position:fixed; top:0; right:0; height:100%; width:min(420px,100%); background:#fff; z-index:31; transform:translateX(100%); transition:transform .25s; display:flex; flex-direction:column; }
+  .open .shade { display:block; }
+  .open .drawer { transform:none; }
+  .dh { display:flex; justify-content:space-between; align-items:center; padding:16px 18px; border-bottom:1px solid #eee; }
+  .dh h3 { color:var(--plum); }
+  .x { background:none; border:0; font-size:1.5rem; cursor:pointer; }
+  .db { padding:14px 18px; overflow:auto; flex:1; display:flex; flex-direction:column; gap:12px; }
+  .line { display:flex; justify-content:space-between; gap:8px; border-bottom:1px dashed #eee; padding-bottom:10px; }
+  .line small { color:var(--muted); display:block; }
+  .qty { display:flex; align-items:center; gap:6px; }
+  .qty button { width:26px; height:26px; border-radius:50%; border:1px solid #ddd; background:#fff; cursor:pointer; }
+  .empty { color:var(--muted); text-align:center; padding:30px 0; }
+  .db label { font-weight:600; font-size:.92rem; }
+  .db input, .db select, .db textarea { width:100%; border:1px solid #ddd; border-radius:8px; padding:7px 9px; margin-top:3px; }
+  .sum { background:var(--bg); border-radius:10px; padding:12px; }
+  .sum div { display:flex; justify-content:space-between; }
+  .sum .tot { font-weight:700; color:var(--plum); font-size:1.1rem; border-top:1px solid #e3d3dc; margin-top:6px; padding-top:6px; }
+  .send { margin:0 18px 18px; background:#25d366; color:#fff; border:0; border-radius:26px; padding:12px; font-weight:700; cursor:pointer; font-size:1.02rem; }
+  .send:disabled { background:#b8c9bd; cursor:not-allowed; }
+
+  footer { background:var(--ink); color:#cdbfc8; text-align:center; padding:22px 0; font-size:.9rem; }
+  .demo { opacity:.7; font-size:.8rem; margin-top:4px; }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--ink); color:#fff; padding:8px 18px; border-radius:20px; opacity:0; transition:opacity .2s; z-index:40; pointer-events:none; }
+  .toast.show { opacity:1; }
+</style>
+</head>
+<body>
+
+<div class="topbar" data-en="🚚 Cash on delivery all over Bangladesh · Inside Dhaka ৳70 · Outside Dhaka ৳130"
+     data-bn="🚚 সারা বাংলাদেশে ক্যাশ অন ডেলিভারি · ঢাকার ভিতরে ৳৭০ · ঢাকার বাইরে ৳১৩০">🚚 সারা বাংলাদেশে ক্যাশ অন ডেলিভারি · ঢাকার ভিতরে ৳৭০ · ঢাকার বাইরে ৳১৩০</div>
+<header>
+  <div class="wrap">
+    <a href="#" class="logo" data-en="Nakshi <span>Threads</span>" data-bn="নকশি <span>থ্রেডস</span>">নকশি <span>থ্রেডস</span></a>
+    <div class="hd-right">
+      <button class="lang" id="langBtn">EN</button>
+      <button class="cart-btn" id="cartBtn">🛍 <span id="cartLbl">ব্যাগ</span><b id="cartCount">০</b></button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1 data-en="Modest fashion, made with care" data-bn="শালীন ফ্যাশন, যত্নে তৈরি">শালীন ফ্যাশন, যত্নে তৈরি</h1>
+    <p data-en="Three-piece, kurti, abaya, hijab & panjabi, delivered to your door"
+       data-bn="থ্রি-পিস, কুর্তি, আবায়া, হিজাব ও পাঞ্জাবি, পৌঁছে যাবে আপনার দরজায়">থ্রি-পিস, কুর্তি, আবায়া, হিজাব ও পাঞ্জাবি, পৌঁছে যাবে আপনার দরজায়</p>
+    <div class="perks">
+      <span data-en="✓ Check before you pay" data-bn="✓ দেখে নিয়ে টাকা দিন">✓ দেখে নিয়ে টাকা দিন</span>
+      <span data-en="✓ 3-day easy exchange" data-bn="✓ ৩ দিনে সহজ এক্সচেঞ্জ">✓ ৩ দিনে সহজ এক্সচেঞ্জ</span>
+      <span data-en="✓ bKash / Nagad / COD" data-bn="✓ বিকাশ / নগদ / ক্যাশ অন ডেলিভারি">✓ বিকাশ / নগদ / ক্যাশ অন ডেলিভারি</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="info">
+  <div class="wrap cols">
+    <div><h3 data-en="🚚 Delivery" data-bn="🚚 ডেলিভারি">🚚 ডেলিভারি</h3>
+      <p data-en="Inside Dhaka 1–2 days, outside Dhaka 2–4 days." data-bn="ঢাকার ভিতরে ১–২ দিন, ঢাকার বাইরে ২–৪ দিন।">ঢাকার ভিতরে ১–২ দিন, ঢাকার বাইরে ২–৪ দিন।</p></div>
+    <div><h3 data-en="🔄 Exchange" data-bn="🔄 এক্সচেঞ্জ">🔄 এক্সচেঞ্জ</h3>
+      <p data-en="Wrong size? Exchange within 3 days, unworn with tag." data-bn="সাইজ মেলেনি? ৩ দিনের মধ্যে এক্সচেঞ্জ করুন (না পরা, ট্যাগসহ)।">সাইজ মেলেনি? ৩ দিনের মধ্যে এক্সচেঞ্জ করুন (না পরা, ট্যাগসহ)।</p></div>
+    <div><h3 data-en="💬 Questions?" data-bn="💬 কোনো প্রশ্ন?">💬 কোনো প্রশ্ন?</h3>
+      <p data-en="Message us on WhatsApp or our Facebook page. We reply fast." data-bn="WhatsApp বা ফেসবুক পেজে মেসেজ দিন, দ্রুত উত্তর পাবেন।">WhatsApp বা ফেসবুক পেজে মেসেজ দিন, দ্রুত উত্তর পাবেন।</p></div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div data-en="© Nakshi Threads" data-bn="© নকশি থ্রেডস">© নকশি থ্রেডস</div>
+    <div class="demo">Demo website: a sample for portfolio purposes. Product images to be replaced with the client's photos.</div>
+  </div>
+</footer>
+
+<div id="cartWrap">
+  <div class="shade" id="shade"></div>
+  <aside class="drawer">
+    <div class="dh"><h3 id="dTitle">আপনার ব্যাগ</h3><button class="x" id="closeCart" aria-label="Close">×</button></div>
+    <div class="db" id="cartBody"></div>
+    <button class="send" id="sendBtn"></button>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  // ---- Edit these for each client ----
+  const WHATSAPP = "8801773050577";
+  const DELIVERY = { dhaka:70, outside:130 };
+  const CATS = [ {id:"all",en:"All",bn:"সব"}, {id:"women",en:"Women",bn:"মহিলা"}, {id:"men",en:"Men",bn:"পুরুষ"}, {id:"kids",en:"Kids",bn:"শিশু"} ];
+  const PRODUCTS = [
+    { id:1, cat:"women", en:"Cotton Three-Piece", bn:"সুতি থ্রি-পিস", price:1850, old:2200, sizes:["M","L","XL"], icon:"👗", bg:"#f3dce8", tag:{en:"New",bn:"নতুন"} },
+    { id:2, cat:"women", en:"Embroidered Kurti", bn:"এমব্রয়ডারি কুর্তি", price:950, sizes:["S","M","L","XL"], icon:"👚", bg:"#e5e0f5" },
+    { id:3, cat:"women", en:"Dubai Cherry Abaya", bn:"দুবাই চেরি আবায়া", price:2450, old:2800, sizes:["52","54","56"], icon:"🧥", bg:"#e2e2e2", tag:{en:"Best seller",bn:"বেস্ট সেলার"} },
+    { id:4, cat:"women", en:"Jersey Hijab", bn:"জার্সি হিজাব", price:450, sizes:["Free"], icon:"🧣", bg:"#f6e7d3" },
+    { id:5, cat:"men", en:"Cotton Panjabi", bn:"সুতি পাঞ্জাবি", price:1650, sizes:["38","40","42","44"], icon:"👔", bg:"#dcebe3", tag:{en:"Eid special",bn:"ঈদ স্পেশাল"} },
+    { id:6, cat:"men", en:"Prayer Tupi & Attar Set", bn:"টুপি ও আতর সেট", price:550, sizes:["Free"], icon:"🕌", bg:"#e7efe0" },
+    { id:7, cat:"kids", en:"Kids' Panjabi", bn:"শিশুদের পাঞ্জাবি", price:850, sizes:["2-3Y","4-5Y","6-7Y"], icon:"👕", bg:"#dbe9f6" },
+    { id:8, cat:"kids", en:"Girls' Frock", bn:"মেয়েদের ফ্রক", price:780, sizes:["2-3Y","4-5Y","6-7Y"], icon:"👗", bg:"#fde2e4" },
+  ];
+  // -------------------------------------
+
+  let lang = "bn", filter = "all", cart = [];
+  const bn = () => lang === "bn";
+  const num = n => bn() ? String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]) : String(n);
+  const tk = n => "৳" + num(n.toLocaleString("en-IN"));
+  const T = (en, bnTxt) => bn() ? bnTxt : en;
+  const $ = id => document.getElementById(id);
+  const esc = s => s.replace(/[&"<>]/g, c => ({"&":"&amp;","\"":"&quot;","<":"&lt;",">":"&gt;"})[c]);
+
+  function renderFilters() {
+    $("filters").innerHTML = CATS.map(c => `<button class="${c.id===filter?"on":""}" data-c="${c.id}">${c[lang]}</button>`).join("");
+    $("filters").querySelectorAll("button").forEach(b => b.onclick = () => { filter = b.dataset.c; renderFilters(); renderGrid(); });
+  }
+
+  function renderGrid() {
+    $("grid").innerHTML = PRODUCTS.filter(p => filter==="all" || p.cat===filter).map(p => `
+      <div class="p">
+        <div class="ph" style="background:${p.bg}">${p.icon}${p.tag ? `<em>${p.tag[lang]}</em>` : ""}</div>
+        <div class="pb">
+          <h3>${p[lang]}</h3>
+          <div class="pr">${tk(p.price)}${p.old ? `<s>${tk(p.old)}</s>` : ""}</div>
+          <select id="sz${p.id}" aria-label="Size">${p.sizes.map(s => `<option>${s}</option>`).join("")}</select>
+          <button class="add" data-id="${p.id}">${T("Add to bag","ব্যাগে যোগ করুন")}</button>
+        </div>
+      </div>`).join("");
+    $("grid").querySelectorAll(".add").forEach(b => b.onclick = () => add(+b.dataset.id));
+  }
+
+  function add(id) {
+    const size = $("sz"+id).value;
+    const line = cart.find(l => l.id===id && l.size===size);
+    line ? line.qty++ : cart.push({ id, size, qty:1 });
+    toast(T("Added to bag ✓","ব্যাগে যোগ হয়েছে ✓"));
+    renderCart();
+  }
+
+  function renderCart() {
+    const count = cart.reduce((s,l) => s+l.qty, 0);
+    $("cartCount").textContent = num(count);
+    $("cartLbl").textContent = T("Bag","ব্যাগ");
+    $("dTitle").textContent = T("Your bag","আপনার ব্যাগ");
+    const area = $("area") ? $("area").value : "dhaka";
+    const keep = { name:$("cName")?.value||"", phone:$("cPhone")?.value||"", addr:$("cAddr")?.value||"" };
+    if (!cart.length) {
+      $("cartBody").innerHTML = `<div class="empty">${T("Your bag is empty.","আপনার ব্যাগ খালি।")}</div>`;
+      $("sendBtn").disabled = true;
+      $("sendBtn").textContent = T("Order on WhatsApp","WhatsApp-এ অর্ডার করুন");
+      return;
+    }
+    const sub = cart.reduce((s,l) => s + PRODUCTS.find(p=>p.id===l.id).price*l.qty, 0);
+    const del = DELIVERY[area];
+    $("cartBody").innerHTML = cart.map((l,i) => { const p = PRODUCTS.find(x=>x.id===l.id); return `
+      <div class="line"><div><b>${p[lang]}</b><small>${T("Size","সাইজ")}: ${l.size} · ${tk(p.price)}</small></div>
+      <div class="qty"><button data-i="${i}" data-d="-1">−</button>${num(l.qty)}<button data-i="${i}" data-d="1">+</button></div></div>`; }).join("") + `
+      <label>${T("Delivery area","ডেলিভারি এলাকা")}<select id="area">
+        <option value="dhaka" ${area==="dhaka"?"selected":""}>${T("Inside Dhaka","ঢাকার ভিতরে")} (${tk(DELIVERY.dhaka)})</option>
+        <option value="outside" ${area==="outside"?"selected":""}>${T("Outside Dhaka","ঢাকার বাইরে")} (${tk(DELIVERY.outside)})</option></select></label>
+      <label>${T("Your name","আপনার নাম")}<input id="cName" value="${esc(keep.name)}"></label>
+      <label>${T("Phone","ফোন নম্বর")}<input id="cPhone" inputmode="tel" value="${esc(keep.phone)}"></label>
+      <label>${T("Full address","পূর্ণ ঠিকানা")}<textarea id="cAddr" rows="2">${esc(keep.addr)}</textarea></label>
+      <div class="sum"><div><span>${T("Subtotal","সাবটোটাল")}</span><span>${tk(sub)}</span></div>
+        <div><span>${T("Delivery","ডেলিভারি চার্জ")}</span><span>${tk(del)}</span></div>
+        <div class="tot"><span>${T("Total (cash on delivery)","মোট (ক্যাশ অন ডেলিভারি)")}</span><span>${tk(sub+del)}</span></div></div>`;
+    $("cartBody").querySelectorAll(".qty button").forEach(b => b.onclick = () => {
+      const l = cart[+b.dataset.i]; l.qty += +b.dataset.d; if (l.qty<1) cart.splice(+b.dataset.i,1); renderCart(); });
+    $("area").onchange = renderCart;
+    $("sendBtn").disabled = false;
+    $("sendBtn").textContent = T("Order on WhatsApp","WhatsApp-এ অর্ডার করুন") + " · " + tk(sub+del);
+  }
+
+  $("sendBtn").onclick = () => {
+    const name = $("cName").value.trim(), phone = $("cPhone").value.trim(), addr = $("cAddr").value.trim();
+    if (!name || !phone || !addr) { toast(T("Please fill in name, phone and address","নাম, ফোন ও ঠিকানা লিখুন")); return; }
+    const area = $("area").value, del = DELIVERY[area];
+    const sub = cart.reduce((s,l) => s + PRODUCTS.find(p=>p.id===l.id).price*l.qty, 0);
+    const lines = cart.map(l => { const p = PRODUCTS.find(x=>x.id===l.id); return `• ${p.bn} / ${p.en} (${l.size}) × ${l.qty} = ৳${p.price*l.qty}`; });
+    const msg = `আসসালামু আলাইকুম, নতুন অর্ডার:\n${lines.join("\n")}\n\nসাবটোটাল: ৳${sub}\nডেলিভারি (${area==="dhaka"?"ঢাকার ভিতরে":"ঢাকার বাইরে"}): ৳${del}\nমোট: ৳${sub+del}\n\nনাম: ${name}\nফোন: ${phone}\nঠিকানা: ${addr}`;
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  };
+
+  let tt;
+  function toast(m) { $("toast").textContent = m; $("toast").classList.add("show"); clearTimeout(tt); tt = setTimeout(() => $("toast").classList.remove("show"), 1600); }
+
+  const openCart = o => $("cartWrap").classList.toggle("open", o);
+  $("cartBtn").onclick = () => openCart(true);
+  $("closeCart").onclick = $("shade").onclick = () => openCart(false);
+
+  function setLang(l) {
+    lang = l; document.documentElement.lang = l;
+    document.querySelectorAll("[data-en]").forEach(el => el.innerHTML = el.dataset[l]);
+    $("langBtn").textContent = l === "bn" ? "EN" : "বাং";
+    renderFilters(); renderGrid(); renderCart();
+  }
+  $("langBtn").onclick = () => setLang(bn() ? "en" : "bn");
+  setLang("bn");
+</script>
+</body>
+</html>

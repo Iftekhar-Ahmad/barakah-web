@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shapla Kitchen | শাপলা কিচেন – Dhanmondi, Dhaka</title>
+<meta name="description" content="Authentic home-style Bangladeshi food in Dhanmondi. 100% halal. Order on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --green:#0f5132; --green-2:#14704a; --saffron:#e8a33d; --cream:#fbf6ec; --ink:#1f2a24; --muted:#5d6b63; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Hind Siliguri',system-ui,sans-serif; background:var(--cream); color:var(--ink); line-height:1.6; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1000px; margin:0 auto; padding:0 20px; }
+
+  header { position:sticky; top:0; z-index:10; background:var(--green); color:#fff; }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; height:60px; gap:12px; }
+  .logo { font-weight:700; font-size:1.25rem; }
+  .logo span { color:var(--saffron); }
+  nav { display:flex; gap:18px; align-items:center; font-size:.95rem; }
+  nav a:hover { color:var(--saffron); }
+  .lang { background:var(--saffron); color:var(--green); border:0; border-radius:20px; padding:4px 12px; font:inherit; font-weight:700; cursor:pointer; }
+  @media (max-width:640px){ nav a { display:none; } }
+
+  .hero { background:linear-gradient(135deg,var(--green) 0%,var(--green-2) 100%); color:#fff; padding:70px 0 80px; text-align:center; }
+  .badge { display:inline-block; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.35); border-radius:20px; padding:3px 14px; font-size:.9rem; margin-bottom:16px; }
+  .hero h1 { font-size:clamp(2rem,6vw,3.2rem); line-height:1.2; margin-bottom:12px; }
+  .hero p { font-size:1.15rem; opacity:.92; max-width:560px; margin:0 auto 28px; }
+  .btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:12px 24px; border-radius:30px; font-weight:700; }
+  .btn-wa { background:#25d366; color:#fff; }
+  .btn-call { background:#fff; color:var(--green); }
+
+  section { padding:60px 0; }
+  h2 { font-size:1.9rem; color:var(--green); text-align:center; margin-bottom:8px; }
+  .sub { text-align:center; color:var(--muted); margin-bottom:36px; }
+
+  .cat { margin-bottom:28px; }
+  .cat h3 { color:var(--green-2); border-bottom:2px solid var(--saffron); display:inline-block; margin-bottom:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px; }
+  .item { background:#fff; border-radius:12px; padding:16px 18px; box-shadow:0 2px 8px rgba(0,0,0,.06); display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .item b { display:block; }
+  .item small { color:var(--muted); }
+  .price { font-weight:700; color:var(--green); white-space:nowrap; }
+  .order { font-size:.8rem; background:var(--green); color:#fff; border-radius:16px; padding:3px 10px; margin-top:4px; display:inline-block; }
+
+  .about { background:#fff; }
+  .about p { max-width:680px; margin:0 auto; text-align:center; font-size:1.1rem; }
+
+  .info { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .card { background:#fff; border-radius:12px; padding:22px; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+  .card h3 { color:var(--green); margin-bottom:6px; }
+  .map { margin-top:20px; border-radius:12px; overflow:hidden; border:0; width:100%; height:280px; }
+
+  footer { background:var(--green); color:#cfe3d8; text-align:center; padding:24px 0; font-size:.9rem; }
+  .demo { opacity:.7; font-size:.8rem; margin-top:4px; }
+
+  .float-wa { position:fixed; right:18px; bottom:18px; width:58px; height:58px; border-radius:50%; background:#25d366; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,.25); z-index:20; }
+  .float-wa svg { width:30px; height:30px; fill:#fff; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="logo" data-en="Shapla <span>Kitchen</span>" data-bn="শাপলা <span>কিচেন</span>">শাপলা <span>কিচেন</span></a>
+    <nav>
+      <a href="#menu" data-en="Menu" data-bn="মেনু">মেনু</a>
+      <a href="#about" data-en="About" data-bn="আমাদের কথা">আমাদের কথা</a>
+      <a href="#contact" data-en="Contact" data-bn="যোগাযোগ">যোগাযোগ</a>
+      <button class="lang" id="langBtn">English</button>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="badge" data-en="✓ 100% Halal" data-bn="✓ ১০০% হালাল">✓ ১০০% হালাল</div>
+    <h1 data-en="Shapla Kitchen" data-bn="শাপলা কিচেন">শাপলা কিচেন</h1>
+    <p data-en="Authentic home-style Bangladeshi food, cooked fresh every day in Dhanmondi."
+       data-bn="ধানমন্ডিতে প্রতিদিন তাজা রান্না, ঘরোয়া স্বাদের খাঁটি বাংলা খাবার।">ধানমন্ডিতে প্রতিদিন তাজা রান্না, ঘরোয়া স্বাদের খাঁটি বাংলা খাবার।</p>
+    <div class="btns">
+      <a class="btn btn-wa wa-link" href="#" data-en="Order on WhatsApp" data-bn="WhatsApp-এ অর্ডার করুন">WhatsApp-এ অর্ডার করুন</a>
+      <a class="btn btn-call" href="tel:+8801773050577" data-en="📞 Call now" data-bn="📞 এখনই কল করুন">📞 এখনই কল করুন</a>
+    </div>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="wrap">
+    <h2 data-en="Our Menu" data-bn="আমাদের মেনু">আমাদের মেনু</h2>
+    <p class="sub" data-en="Tap “Order” to send your order straight to us on WhatsApp"
+       data-bn="“অর্ডার” চাপলেই সরাসরি WhatsApp-এ আমাদের কাছে অর্ডার চলে আসবে">“অর্ডার” চাপলেই সরাসরি WhatsApp-এ আমাদের কাছে অর্ডার চলে আসবে</p>
+    <div id="menuList"></div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="wrap">
+    <h2 data-en="Our Story" data-bn="আমাদের কথা">আমাদের কথা</h2>
+    <p data-en="Since 2015, Shapla Kitchen has served families in Dhanmondi with recipes passed down from our grandmother's kitchen. Fresh ingredients from the local bazaar, no shortcuts."
+       data-bn="২০১৫ সাল থেকে শাপলা কিচেন ধানমন্ডির পরিবারগুলোকে আমাদের নানির রান্নাঘরের রেসিপিতে খাবার পরিবেশন করছে। স্থানীয় বাজারের তাজা উপকরণ, কোনো শর্টকাট নেই।">২০১৫ সাল থেকে শাপলা কিচেন ধানমন্ডির পরিবারগুলোকে আমাদের নানির রান্নাঘরের রেসিপিতে খাবার পরিবেশন করছে। স্থানীয় বাজারের তাজা উপকরণ, কোনো শর্টকাট নেই।</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2 data-en="Visit or Order" data-bn="আসুন অথবা অর্ডার করুন">আসুন অথবা অর্ডার করুন</h2>
+    <p class="sub" data-en="Home delivery available across Dhanmondi" data-bn="ধানমন্ডি জুড়ে হোম ডেলিভারি সুবিধা আছে">ধানমন্ডি জুড়ে হোম ডেলিভারি সুবিধা আছে</p>
+    <div class="info">
+      <div class="card">
+        <h3 data-en="🕐 Opening hours" data-bn="🕐 খোলার সময়">🕐 খোলার সময়</h3>
+        <p data-en="Sat – Thu: 11am – 11pm" data-bn="শনি – বৃহস্পতি: সকাল ১১টা – রাত ১১টা">শনি – বৃহস্পতি: সকাল ১১টা – রাত ১১টা</p>
+        <p data-en="Friday: 2pm – 11pm (closed for Jumu'ah)" data-bn="শুক্রবার: দুপুর ২টা – রাত ১১টা (জুমার জন্য বন্ধ)">শুক্রবার: দুপুর ২টা – রাত ১১টা (জুমার জন্য বন্ধ)</p>
+      </div>
+      <div class="card">
+        <h3 data-en="📍 Address" data-bn="📍 ঠিকানা">📍 ঠিকানা</h3>
+        <p data-en="House 12, Road 5, Dhanmondi, Dhaka" data-bn="বাড়ি ১২, রোড ৫, ধানমন্ডি, ঢাকা">বাড়ি ১২, রোড ৫, ধানমন্ডি, ঢাকা</p>
+      </div>
+      <div class="card">
+        <h3 data-en="💳 Payment" data-bn="💳 পেমেন্ট">💳 পেমেন্ট</h3>
+        <p data-en="Cash, bKash & Nagad accepted" data-bn="ক্যাশ, বিকাশ ও নগদে পেমেন্ট করা যায়">ক্যাশ, বিকাশ ও নগদে পেমেন্ট করা যায়</p>
+      </div>
+    </div>
+    <iframe class="map" loading="lazy" title="Map"
+      src="https://www.google.com/maps?q=Dhanmondi,Dhaka&output=embed"></iframe>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div data-en="© Shapla Kitchen · Dhanmondi, Dhaka" data-bn="© শাপলা কিচেন · ধানমন্ডি, ঢাকা">© শাপলা কিচেন · ধানমন্ডি, ঢাকা</div>
+    <div class="demo">Demo website: a sample for portfolio purposes</div>
+  </div>
+</footer>
+
+<a class="float-wa wa-link" href="#" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.8 0-3.6-.5-5.2-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4c-1-1.6-1.5-3.5-1.5-5.4C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<script>
+  // ---- Edit these for each client ----
+  const WHATSAPP = "8801773050577"; // client's WhatsApp number (country code, no +)
+  const MENU = [
+    { en:"Biryani & Polao", bn:"বিরিয়ানি ও পোলাও", items:[
+      { en:"Kacchi Biryani", bn:"কাচ্চি বিরিয়ানি", den:"Mutton, aromatic rice, potato", dbn:"খাসির মাংস, সুগন্ধি চাল, আলু", price:350 },
+      { en:"Morog Polao", bn:"মোরগ পোলাও", den:"Chicken, fragrant polao rice", dbn:"মুরগি, সুগন্ধি পোলাওয়ের চাল", price:280 },
+      { en:"Beef Tehari", bn:"বিফ তেহারি", den:"Old Dhaka style, mustard oil", dbn:"পুরান ঢাকার স্টাইল, সরিষার তেল", price:220 },
+    ]},
+    { en:"Curries", bn:"তরকারি", items:[
+      { en:"Chicken Roast", bn:"চিকেন রোস্ট", den:"Wedding-style roast, quarter", dbn:"বিয়েবাড়ির স্টাইল রোস্ট, কোয়ার্টার", price:180 },
+      { en:"Beef Bhuna", bn:"গরুর মাংস ভুনা", den:"Slow-cooked, rich spices", dbn:"ধীরে রান্না, ভরপুর মশলা", price:240 },
+      { en:"Rui Fish Curry", bn:"রুই মাছের ঝোল", den:"With potato & tomato", dbn:"আলু ও টমেটো দিয়ে", price:200 },
+    ]},
+    { en:"Drinks & Desserts", bn:"পানীয় ও ডেজার্ট", items:[
+      { en:"Borhani", bn:"বোরহানি", den:"Spiced yogurt drink", dbn:"মশলাদার দই পানীয়", price:60 },
+      { en:"Firni", bn:"ফিরনি", den:"Rice pudding with cardamom", dbn:"এলাচ দেওয়া চালের পায়েস", price:70 },
+      { en:"Mishti Doi", bn:"মিষ্টি দই", den:"Bogura-style sweet yogurt", dbn:"বগুড়ার মিষ্টি দই", price:90 },
+    ]},
+  ];
+  // -------------------------------------
+
+  let lang = "bn";
+  const bnDigits = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+  const waUrl = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+
+  function renderMenu() {
+    document.getElementById("menuList").innerHTML = MENU.map(cat => `
+      <div class="cat"><h3>${lang === "bn" ? cat.bn : cat.en}</h3><div class="grid">
+        ${cat.items.map(it => {
+          const name = lang === "bn" ? it.bn : it.en;
+          const desc = lang === "bn" ? it.dbn : it.den;
+          const price = "৳" + (lang === "bn" ? bnDigits(it.price) : it.price);
+          const msg = lang === "bn" ? `আসসালামু আলাইকুম, আমি ${it.bn} অর্ডার করতে চাই।` : `Assalamu alaikum, I'd like to order ${it.en}.`;
+          return `<div class="item"><div><b>${name}</b><small>${desc}</small></div>
+            <div style="text-align:right"><div class="price">${price}</div>
+            <a class="order" href="${waUrl(msg)}" target="_blank" rel="noopener">${lang === "bn" ? "অর্ডার" : "Order"}</a></div></div>`;
+        }).join("")}
+      </div></div>`).join("");
+  }
+
+  function setLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    document.querySelectorAll("[data-en]").forEach(el => el.innerHTML = el.dataset[l]);
+    document.getElementById("langBtn").textContent = l === "bn" ? "English" : "বাংলা";
+    const msg = l === "bn" ? "আসসালামু আলাইকুম, আমি অর্ডার করতে চাই।" : "Assalamu alaikum, I'd like to place an order.";
+    document.querySelectorAll(".wa-link").forEach(a => { a.href = waUrl(msg); a.target = "_blank"; a.rel = "noopener"; });
+    renderMenu();
+  }
+
+  document.getElementById("langBtn").onclick = () => setLang(lang === "bn" ? "en" : "bn");
+  setLang("bn");
+</script>
+</body>
+</html>

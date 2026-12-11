@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barakah Web | বারাকাহ ওয়েব – Websites for Bangladeshi businesses</title>
+<meta name="description" content="Bilingual websites with WhatsApp ordering, ready in 3 days. Google Maps listing setup. For shops, restaurants, clinics and online sellers in Bangladesh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --dark:#0e1d2b; --accent:#1fae6b; --accent-2:#178a55; --bg:#f6f8f7; --ink:#18242e; --muted:#5f6d78; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Hind Siliguri',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1050px; margin:0 auto; padding:0 20px; }
+  header { background:var(--dark); color:#fff; }
+  header .wrap { display:flex; justify-content:space-between; align-items:center; height:60px; }
+  .logo { font-weight:700; font-size:1.25rem; } .logo span { color:var(--accent); }
+  .lang { background:none; border:1px solid #fff; color:#fff; border-radius:20px; padding:3px 12px; font:inherit; font-weight:700; cursor:pointer; }
+
+  .hero { background:var(--dark); color:#fff; padding:50px 0 80px; }
+  .hero h1 { font-size:clamp(1.9rem,5.5vw,3.1rem); line-height:1.2; max-width:720px; }
+  .hero h1 em { font-style:normal; color:var(--accent); }
+  .hero p { opacity:.85; font-size:1.12rem; max-width:600px; margin:14px 0 26px; }
+  .btn { display:inline-block; padding:12px 26px; border-radius:30px; font-weight:700; background:#25d366; color:#fff; }
+  .btn.ghost { background:none; border:1px solid rgba(255,255,255,.5); margin-left:8px; }
+
+  section { padding:56px 0; }
+  h2 { font-size:1.85rem; text-align:center; margin-bottom:6px; }
+  .sub { text-align:center; color:var(--muted); margin-bottom:32px; }
+
+  .why { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:-110px; }
+  .why div { background:#fff; border-radius:14px; padding:20px; box-shadow:0 4px 16px rgba(0,0,0,.08); }
+  .why .ic { font-size:1.7rem; }
+  .why b { display:block; margin:4px 0; }
+  .why p { color:var(--muted); font-size:.95rem; }
+
+  .samples { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
+  .s { background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,.06); display:block; transition:transform .15s; }
+  .s:hover { transform:translateY(-3px); }
+  .s .top { height:130px; display:grid; place-items:center; font-size:3.2rem; color:#fff; }
+  .s .b { padding:16px; }
+  .s small { color:var(--muted); display:block; }
+  .s .go { color:var(--accent-2); font-weight:700; margin-top:6px; display:inline-block; }
+
+  .prices { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+  .pk { background:#fff; border-radius:14px; padding:24px; box-shadow:0 2px 10px rgba(0,0,0,.06); border:2px solid transparent; }
+  .pk.hot { border-color:var(--accent); }
+  .pk h3 { font-size:1.2rem; }
+  .amt { font-size:1.8rem; font-weight:700; color:var(--accent-2); margin:6px 0 2px; }
+  .mo { color:var(--muted); font-size:.92rem; }
+  .pk ul { list-style:none; margin-top:14px; }
+  .pk li { padding:4px 0; } .pk li::before { content:"✓ "; color:var(--accent); font-weight:700; }
+
+  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; counter-reset:s; }
+  .steps div { background:#fff; border-radius:12px; padding:18px; position:relative; }
+  .steps div::before { counter-increment:s; content:counter(s); position:absolute; top:-12px; left:16px; background:var(--accent); color:#fff; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-weight:700; }
+  .steps b { display:block; margin-top:6px; }
+  .steps p { color:var(--muted); font-size:.93rem; }
+
+  .cta { background:var(--dark); color:#fff; text-align:center; }
+  .cta p { opacity:.85; margin:8px 0 22px; }
+  footer { background:#081320; color:#8fa0ad; text-align:center; padding:18px; font-size:.88rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="logo" id="brand"></div>
+    <button class="lang" id="langBtn">English</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1 data-en="Your business, on Google. <em>Orders on WhatsApp.</em>" data-bn="আপনার ব্যবসা গুগলে। <em>অর্ডার আসবে WhatsApp-এ।</em>">আপনার ব্যবসা গুগলে। <em>অর্ডার আসবে WhatsApp-এ।</em></h1>
+    <p data-en="I make simple, fast websites in Bangla and English for shops, restaurants, clinics and Facebook sellers. Ready in 3 days, at an affordable price."
+       data-bn="দোকান, রেস্টুরেন্ট, ক্লিনিক ও ফেসবুক সেলারদের জন্য বাংলা ও ইংরেজিতে সহজ ও দ্রুত ওয়েবসাইট বানাই। ৩ দিনে রেডি, সাশ্রয়ী দামে।">দোকান, রেস্টুরেন্ট, ক্লিনিক ও ফেসবুক সেলারদের জন্য বাংলা ও ইংরেজিতে সহজ ও দ্রুত ওয়েবসাইট বানাই। ৩ দিনে রেডি, সাশ্রয়ী দামে।</p>
+    <a class="btn wa-link" href="#" data-en="💬 Talk on WhatsApp" data-bn="💬 WhatsApp-এ কথা বলুন">💬 WhatsApp-এ কথা বলুন</a>
+    <a class="btn ghost" href="#work" data-en="See samples" data-bn="নমুনা দেখুন">নমুনা দেখুন</a>
+  </div>
+</div>
+
+<section>
+  <div class="wrap why">
+    <div><div class="ic">🔎</div><b data-en="Found on Google" data-bn="গুগলে খুঁজে পাবে">গুগলে খুঁজে পাবে</b>
+      <p data-en="Customers searching nearby find you, not just your Facebook page." data-bn="আশেপাশের কাস্টমার গুগলে সার্চ করলেই আপনাকে পাবে, শুধু ফেসবুক পেজে নয়।">আশেপাশের কাস্টমার গুগলে সার্চ করলেই আপনাকে পাবে, শুধু ফেসবুক পেজে নয়।</p></div>
+    <div><div class="ic">💬</div><b data-en="Orders on WhatsApp" data-bn="WhatsApp-এ অর্ডার">WhatsApp-এ অর্ডার</b>
+      <p data-en="One tap and the full order arrives in your WhatsApp. No app, no commission." data-bn="এক চাপেই পুরো অর্ডার আপনার WhatsApp-এ। কোনো অ্যাপ নেই, কমিশনও নেই।">এক চাপেই পুরো অর্ডার আপনার WhatsApp-এ। কোনো অ্যাপ নেই, কমিশনও নেই।</p></div>
+    <div><div class="ic">📱</div><b data-en="Made for mobile" data-bn="মোবাইলের জন্য তৈরি">মোবাইলের জন্য তৈরি</b>
+      <p data-en="Loads fast even on slow mobile data, in Bangla and English." data-bn="ধীর ইন্টারনেটেও দ্রুত খোলে, বাংলা ও ইংরেজি দুই ভাষায়।">ধীর ইন্টারনেটেও দ্রুত খোলে, বাংলা ও ইংরেজি দুই ভাষায়।</p></div>
+  </div>
+</section>
+
+<section id="work" style="padding-top:10px">
+  <div class="wrap">
+    <h2 data-en="Sample websites" data-bn="নমুনা ওয়েবসাইট">নমুনা ওয়েবসাইট</h2>
+    <p class="sub" data-en="Open them on your phone and try ordering" data-bn="ফোনে খুলে অর্ডার করে দেখুন">ফোনে খুলে অর্ডার করে দেখুন</p>
+    <div class="samples">
+      <a class="s" href="samples/restaurant/"><div class="top" style="background:linear-gradient(135deg,#0f5132,#14704a)">🍛</div>
+        <div class="b"><b data-en="Restaurant" data-bn="রেস্টুরেন্ট">রেস্টুরেন্ট</b><small data-en="Menu, order each dish on WhatsApp, hours & map" data-bn="মেনু, প্রতিটি খাবার WhatsApp-এ অর্ডার, সময় ও ম্যাপ">মেনু, প্রতিটি খাবার WhatsApp-এ অর্ডার, সময় ও ম্যাপ</small><span class="go" data-en="Open →" data-bn="দেখুন →">দেখুন →</span></div></a>
+      <a class="s" href="samples/clinic/"><div class="top" style="background:linear-gradient(135deg,#0b5394,#14a39a)">🩺</div>
+        <div class="b"><b data-en="Clinic / doctor's chamber" data-bn="ক্লিনিক / ডাক্তারের চেম্বার">ক্লিনিক / ডাক্তারের চেম্বার</b><small data-en="Doctor list, visiting hours, book serial on WhatsApp" data-bn="ডাক্তারের তালিকা, সময়সূচি, WhatsApp-এ সিরিয়াল">ডাক্তারের তালিকা, সময়সূচি, WhatsApp-এ সিরিয়াল</small><span class="go" data-en="Open →" data-bn="দেখুন →">দেখুন →</span></div></a>
+      <a class="s" href="samples/shop/"><div class="top" style="background:linear-gradient(135deg,#6b2d5c,#8e3f7a)">🛍</div>
+        <div class="b"><b data-en="Online clothing shop" data-bn="অনলাইন পোশাকের দোকান">অনলাইন পোশাকের দোকান</b><small data-en="Cart, sizes, delivery charge, cash on delivery" data-bn="কার্ট, সাইজ, ডেলিভারি চার্জ, ক্যাশ অন ডেলিভারি">কার্ট, সাইজ, ডেলিভারি চার্জ, ক্যাশ অন ডেলিভারি</small><span class="go" data-en="Open →" data-bn="দেখুন →">দেখুন →</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="wrap">
+    <h2 data-en="Packages" data-bn="প্যাকেজ">প্যাকেজ</h2>
+    <p class="sub" data-en="50% to start, 50% when you're happy. bKash / Nagad / cash." data-bn="শুরুতে ৫০%, পছন্দ হলে বাকি ৫০%। বিকাশ / নগদ / ক্যাশ।">শুরুতে ৫০%, পছন্দ হলে বাকি ৫০%। বিকাশ / নগদ / ক্যাশ।</p>
+    <div class="prices" id="prices"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-en="How it works" data-bn="কীভাবে কাজ করে">কীভাবে কাজ করে</h2>
+    <p class="sub" data-en="From first message to live website in about 3 days" data-bn="প্রথম মেসেজ থেকে লাইভ ওয়েবসাইট, প্রায় ৩ দিনে">প্রথম মেসেজ থেকে লাইভ ওয়েবসাইট, প্রায় ৩ দিনে</p>
+    <div class="steps">
+      <div><b data-en="Send your info" data-bn="তথ্য পাঠান">তথ্য পাঠান</b><p data-en="Name, logo, photos, menu or products, prices, address." data-bn="নাম, লোগো, ছবি, মেনু বা পণ্য, দাম, ঠিকানা।">নাম, লোগো, ছবি, মেনু বা পণ্য, দাম, ঠিকানা।</p></div>
+      <div><b data-en="I build it" data-bn="আমি বানাই">আমি বানাই</b><p data-en="You get a preview link to check on your phone." data-bn="ফোনে দেখার জন্য একটি প্রিভিউ লিংক পাবেন।">ফোনে দেখার জন্য একটি প্রিভিউ লিংক পাবেন।</p></div>
+      <div><b data-en="You request changes" data-bn="পরিবর্তন জানান">পরিবর্তন জানান</b><p data-en="Two rounds of changes included." data-bn="দুই বার পরিবর্তন প্যাকেজে অন্তর্ভুক্ত।">দুই বার পরিবর্তন প্যাকেজে অন্তর্ভুক্ত।</p></div>
+      <div><b data-en="Go live" data-bn="লাইভ">লাইভ</b><p data-en="On your own domain, listed on Google Maps." data-bn="আপনার নিজের ডোমেইনে, গুগল ম্যাপে যুক্ত।">আপনার নিজের ডোমেইনে, গুগল ম্যাপে যুক্ত।</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2 data-en="Let's get your business online" data-bn="চলুন আপনার ব্যবসা অনলাইনে নিয়ে যাই">চলুন আপনার ব্যবসা অনলাইনে নিয়ে যাই</h2>
+    <p data-en="Message me. I'll reply with a free suggestion for your business." data-bn="মেসেজ দিন, আপনার ব্যবসার জন্য একটি ফ্রি পরামর্শ পাঠাব।">মেসেজ দিন, আপনার ব্যবসার জন্য একটি ফ্রি পরামর্শ পাঠাব।</p>
+    <a class="btn wa-link" href="#" data-en="💬 WhatsApp me" data-bn="💬 WhatsApp-এ মেসেজ দিন">💬 WhatsApp-এ মেসেজ দিন</a>
+  </div>
+</section>
+
+<footer id="foot"></footer>
+
+<script>
+  // ---- YOUR details: change these ----
+  const BRAND = { en:"Barakah <span>Web</span>", bn:"বারাকাহ <span>ওয়েব</span>" };
+  const WHATSAPP = "8801773050577"; // your WhatsApp number (880..., no +)
+  const PACKAGES = [
+    { en:"Google Maps listing", bn:"গুগল ম্যাপ লিস্টিং", price:2000, monthly:0,
+      f:[["Google Business Profile setup","গুগল বিজনেস প্রোফাইল সেটআপ"],["Photos, hours, phone","ছবি, সময়, ফোন নম্বর"],["Shows on Google Maps","গুগল ম্যাপে দেখাবে"]] },
+    { en:"One-page website", bn:"এক পেজের ওয়েবসাইট", price:6000, monthly:500, hot:true,
+      f:[["Bangla + English","বাংলা + ইংরেজি"],["WhatsApp order / booking buttons","WhatsApp অর্ডার / বুকিং বাটন"],["Menu, products or services","মেনু, পণ্য বা সেবা"],["Map, hours, contact","ম্যাপ, সময়, যোগাযোগ"],["Google Maps listing FREE","গুগল ম্যাপ লিস্টিং ফ্রি"]] },
+    { en:"Business website", bn:"বিজনেস ওয়েবসাইট", price:15000, monthly:1000,
+      f:[["Everything in one-page","এক পেজের সবকিছু"],["3–5 pages","৩–৫টি পেজ"],["Shopping cart with delivery charge","ডেলিভারি চার্জসহ শপিং কার্ট"],["Photo gallery","ছবির গ্যালারি"],["Priority updates","দ্রুত আপডেট"]] },
+  ];
+  // ------------------------------------
+
+  let lang = "bn";
+  const bnN = n => lang==="bn" ? String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]) : String(n);
+  const tk = n => "৳" + bnN(n.toLocaleString("en-IN"));
+  const waUrl = t => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+
+  function renderPrices() {
+    const bn = lang==="bn";
+    document.getElementById("prices").innerHTML = PACKAGES.map(p => `
+      <div class="pk ${p.hot?"hot":""}">
+        <h3>${p[lang]}${p.hot ? (bn?" ⭐ জনপ্রিয়":" ⭐ Popular") : ""}</h3>
+        <div class="amt">${tk(p.price)}</div>
+        <div class="mo">${p.monthly ? (bn ? `+ ${tk(p.monthly)}/মাস আপডেট ও রক্ষণাবেক্ষণ` : `+ ${tk(p.monthly)}/month updates & care`) : (bn?"এককালীন":"One-time")}</div>
+        <ul>${p.f.map(x => `<li>${bn?x[1]:x[0]}</li>`).join("")}</ul>
+        <a class="btn" style="margin-top:16px;display:block;text-align:center" target="_blank" rel="noopener"
+           href="${waUrl(bn ? `আসসালামু আলাইকুম, আমি "${p.bn}" প্যাকেজ সম্পর্কে জানতে চাই।` : `Assalamu alaikum, I'd like to know about the "${p.en}" package.`)}">${bn?"এটি চাই":"I want this"}</a>
+      </div>`).join("");
+  }
+
+  function setLang(l) {
+    lang = l; document.documentElement.lang = l;
+    document.getElementById("brand").innerHTML = BRAND[l];
+    document.getElementById("foot").innerHTML = `© ${new Date().getFullYear()} ${BRAND[l].replace(/<[^>]+>/g,"")} · ${l==="bn"?"বাংলাদেশ":"Bangladesh"}`;
+    document.querySelectorAll("[data-en]").forEach(el => el.innerHTML = el.dataset[l]);
+    document.getElementById("langBtn").textContent = l==="bn" ? "English" : "বাংলা";
+    const msg = l==="bn" ? "আসসালামু আলাইকুম, আমি আমার ব্যবসার জন্য একটি ওয়েবসাইট চাই।" : "Assalamu alaikum, I'd like a website for my business.";
+    document.querySelectorAll(".wa-link").forEach(a => { a.href = waUrl(msg); a.target="_blank"; a.rel="noopener"; });
+    renderPrices();
+  }
+  document.getElementById("langBtn").onclick = () => setLang(lang==="bn" ? "en" : "bn");
+  setLang("bn");
+</script>
+</body>
+</html>
